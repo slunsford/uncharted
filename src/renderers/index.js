@@ -6,6 +6,7 @@ import { renderSankey } from './sankey.js';
 import { renderLine } from './line.js';
 import { renderTimeseries } from './timeseries.js';
 import { renderBubble } from './bubble.js';
+import { renderGauge } from './gauge.js';
 
 export const renderers = {
   'stacked-bar': renderStackedBar,
@@ -15,7 +16,8 @@ export const renderers = {
   'sankey': renderSankey,
   'line': renderLine,
   'timeseries': renderTimeseries,
-  'bubble': renderBubble
+  'bubble': renderBubble,
+  'gauge': renderGauge
 };
 
-export { renderStackedBar, renderStackedColumn, renderDonut, renderScatter, renderSankey, renderLine, renderTimeseries, renderBubble };
+export { renderStackedBar, renderStackedColumn, renderDonut, renderScatter, renderSankey, renderLine, renderTimeseries, renderBubble, renderGauge };

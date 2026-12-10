@@ -28,6 +28,26 @@ charts:
         value: 21
       - label: Other
         value: 4
+  completion:
+    type: gauge
+    title: Sprint Completion
+    subtitle: Percentage scale (default)
+    value: 72
+    target: 85
+    label: Complete
+  response-time:
+    type: gauge
+    title: Response Time
+    subtitle: Custom scale
+    value: 180
+    min: 0
+    max: 500
+    target:
+      value: 250
+      label: SLA
+    label: ms (p95)
+    format:
+      thousands: true
 ---
 
 # Uncharted Charts Demo
@@ -45,6 +65,16 @@ This page demonstrates all chart types supported by the Uncharted plugin.
 ## Donut Chart (Inline Data)
 
 {% chart "quick-stats" %}
+
+## Gauge Chart (Page Frontmatter)
+
+{% chart "completion" %}
+
+{% chart "response-time" %}
+
+## Gauge Chart (Global JSON Data)
+
+{% chart "revenue-gauge" %}
 
 ## Line Chart
 

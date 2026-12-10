@@ -246,5 +246,21 @@
     },
     "legend": true,
     "animate": true
+  },
+  "revenue-gauge": {
+    "type": "gauge",
+    "title": "Quarterly Revenue",
+    "subtitle": "Against plan",
+    "value": 1350000,
+    "min": 0,
+    "max": 2000000,
+    "target": 1500000,
+    "label": "Booked",
+    "format": {
+      "compact": true,
+      "currency": {
+        "symbol": "$"
+      }
+    }
   }
 }

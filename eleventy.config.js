@@ -173,13 +173,19 @@ export default function(eleventyConfig, options = {}) {
     // Check for deprecated config options (WARNING - chart renders but option ignored)
     checkDeprecatedOptions(chartConfig, chartId);
 
+    // Gauges take a single value from config rather than tabular data
+    const usesData = chartType !== 'gauge';
+    if (!usesData && (chartConfig.file || chartConfig.data)) {
+      console.warn(`[uncharted] Chart "${chartId}": gauge charts ignore "file" and "data"; set "value" instead`);
+    }
+
     // Load data from CSV file or use inline data
-    let data = chartConfig.data;
-    if (chartConfig.file && !data) {
+    let data = usesData ? chartConfig.data : undefined;
+    if (usesData && chartConfig.file && !data) {
       data = loadCSV(chartConfig.file, resolvedDataDir);
     }
 
-    if (!data || data.length === 0) {
+    if (usesData && (!data || data.length === 0)) {
       return `<!-- Chart "${chartId}" has no data -->`;
     }
 
@@ -190,7 +196,7 @@ export default function(eleventyConfig, options = {}) {
 
     // Calculate download URL if download is enabled and file is specified
     let downloadDataUrl = null;
-    if (downloadData && chartConfig.file) {
+    if (downloadData && usesData && chartConfig.file) {
       const normalizedDataPath = dataPath.endsWith('/') ? dataPath : dataPath + '/';
       downloadDataUrl = normalizedDataPath + chartConfig.file;
     }
@@ -206,7 +212,7 @@ export default function(eleventyConfig, options = {}) {
     const normalizedConfig = normalizeConfig(chartConfig, chartId);
 
     // Resolve column mappings
-    const columns = resolveColumns(normalizedConfig, data, chartType);
+    const columns = usesData ? resolveColumns(normalizedConfig, data, chartType) : {};
 
     // Render the chart HTML
     let chartHtml = renderer({
